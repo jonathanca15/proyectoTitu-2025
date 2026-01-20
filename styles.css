@@ -1,0 +1,938 @@
+
+/* 1. ESTILOS GENERALES Y RESET BÁSICO */
+
+body {
+    font-family: 'Arial', sans-serif; 
+    margin: 0;
+    padding: 0;
+    background-color: #F9FAFB; 
+    color: #333; 
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit; 
+}
+
+
+/* 2. HEADER Y NAVEGACIÓN */
+
+header {
+    background-color: #E6E6FA; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+}
+
+#navPrincipal {
+   
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 10px 20px;
+    min-height: 80px; 
+}
+
+/* Logo */
+#navPrincipal h1 {
+    margin: 0;
+    order: 2;
+}
+
+#navPrincipal img {
+    border-radius: 50%; 
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.menuItems {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; 
+    order: 1; 
+}
+
+.menuItems li {
+    margin: 0 15px;
+    transition: transform 0.2s; 
+}
+
+.menuItems li:hover {
+    transform: translateY(-1px); 
+}
+
+.menuItems a {
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    color: #483D8B; 
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s, background-color 0.3s, border-radius 0.3s;
+}
+
+.menuItems a:hover {
+    color: white;
+    background-color: #40E0D0; 
+    border-radius: 5px;
+}
+
+/* 3. SECCIÓN BANNER PRINCIPAL */
+
+#bannerPrincipal {
+    text-align: center;
+    padding: 80px 20px;
+    background-image: linear-gradient(135deg, #E6E6FA 0%, #D8BFD8 100%); }
+
+#bannerPrincipal h2 {
+    font-size: 2.5em;
+    color: #483D8B;
+    margin-bottom: 15px;
+}
+
+#bannerPrincipal p {
+    font-size: 1.1em;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+/* 4. CONTENIDO PRINCIPAL - QUIÉNES SOMOS y ASIDE */
+
+
+#contenidoPrincipal {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+#presentacionPrincipal {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 40px;
+}
+
+#quienesSomos {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+#descripcionQuienesSomos h2 {
+    color: #483D8B;
+    border-left: 5px solid #40E0D0; 
+    padding-left: 10px;
+}
+
+#imgQSomos {
+    width: 250px;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* ASIDE - Temas de Interés */
+aside {
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+aside h2 {
+    color: #483D8B;
+    margin-top: 0;
+}
+
+aside table {
+    width: 100%;
+    border-collapse: collapse; 
+}
+
+aside td {
+    padding: 10px 5px;
+    border-bottom: 1px dashed #eee;
+    text-align: center;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+aside td:hover {
+    background-color: #f0fff0;
+    font-weight: bold;
+    color: #40E0D0;
+}
+
+
+/* SECCIÓN DE CONTACTO */
+
+
+#masInformacionConsulta {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 40px;
+    background-color: #D8BFD8; 
+    border-radius: 10px;
+}
+
+#masInformacionConsulta h2 {
+    color: #483D8B;
+}
+
+#botonContacto {
+    background-color: #40E0D0; 
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px; 
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 15px;
+}
+
+#botonContacto:hover {
+    background-color: #38c7b8;
+    transform: translateY(-1px); 
+}
+
+
+/* PIE DE PÁGINA FOOTER */
+
+
+#pieDePagina {
+    background-color: #483D8B; 
+    color: #E6E6FA; 
+    padding: 40px 20px 20px;
+    margin-top: 40px;
+}
+
+#cierre {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#informacionJuridica ul {
+    list-style: none;
+    padding: 0;
+}
+
+#informacionJuridica h4 {
+    border-bottom: 2px solid #40E0D0;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+#informacionJuridica li {
+    margin-bottom: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: color 0.2s;
+}
+
+#informacionJuridica li:hover {
+    color: #40E0D0;
+}
+
+#copyrigth {
+    margin-top: 20px;
+    text-align: center;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 10px;
+    font-size: 0.8em;
+}
+
+
+#enlacesTerminos th {
+    display: none;
+}
+
+
+/*FORMULARIO*/
+.opcion-container input[type="radio"]{
+    display: none;
+}
+
+.opcion_box{
+    display: block;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #fff;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.opcion-container input[type="radio"]:checked +.opcion_box{
+    background-color: #E6E6FA;
+    border-color: #483D8B;
+    font-weight: bold;
+    color: #483D8B;
+    box-shadow: 0 0 5px rgba(72, 61, 139, 0.5);
+}
+
+fieldset{
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+legend{
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #333;
+    padding: 0 10px;
+}
+#parentesco_contenedor{
+    display:none; 
+    margin-top: 15px; 
+    padding: 15px; 
+    border: 1px dashed #ccc; 
+    border-radius: 5px;
+}
+
+label .peg1{
+   font-size: 1.2em;
+    font-weight: 600;
+    color: #333;
+    padding: 0 10px;
+}
+
+#detalle_cobertura_contenedor{
+    display:none; 
+    margin-top: 15px; 
+    padding: 15px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+}
+/*///////////////////////////////////
+/////////////////////////////////////////////////////
+//////////////////////////////////////////////////*/
+
+/* ========================================================= */
+/* FORMULARIO Y CAMPOS DE TEXTO */
+/* ========================================================= */
+
+/* Contenedor principal del formulario */
+#formularioPrincipal {
+    max-width: 900px; /* Reducimos el ancho para centrar el formulario */
+    margin: 40px auto;
+    padding: 20px;
+    background-color: white; /* Fondo blanco para la caja del formulario */
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada */
+}
+
+#form h1 {
+    color: #483D8B; /* Título principal en el color primario */
+    font-size: 1.8em;
+    border-bottom: 2px solid #E6E6FA; /* Línea separadora suave */
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+/* Estilo para las etiquetas (labels) de preguntas */
+#form label {
+    display: block; /* Ocupa todo el ancho */
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #483D8B;
+    font-weight: 600;
+}
+
+/* Estilo para los inputs de texto, número, email y textarea */
+#form input[type="text"],
+#form input[type="email"],
+#form input[type="number"],
+#form input[type="date"],
+#form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; /* Asegura que el padding no aumente el ancho total */
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Efecto de foco (cuando el usuario está escribiendo) */
+#form input:focus,
+#form textarea:focus {
+    border-color: #40E0D0; /* Borde de color turquesa */
+    box-shadow: 0 0 5px rgba(64, 224, 208, 0.5);
+    outline: none; /* Elimina el foco predeterminado del navegador */
+}
+
+/* Estilo para los contenedores de detalle condicional */
+#parentesco_contenedor h4,
+#detalle_cobertura_contenedor h4 {
+    color: #483D8B;
+    margin-top: 0;
+    font-size: 1em;
+}
+
+#parentesco_contenedor p,
+#detalle_cobertura_contenedor p {
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* Estilo de la línea horizontal de separación */
+#form hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(72, 61, 139, 0), rgba(72, 61, 139, 0.3), rgba(72, 61, 139, 0));
+    margin: 40px 0;
+}
+
+
+/* Estilos para la SECCIÓN AGENDA DE CONSULTA */
+
+#agenda_consulta {
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 30px;
+    background-color: #F0FFF0; /* Un color muy suave para resaltar esta sección */
+    border: 1px solid #40E0D0;
+    border-radius: 10px;
+}
+
+#agenda_consulta h2 {
+    color: #483D8B;
+    font-size: 1.6em;
+    margin-bottom: 10px;
+}
+
+#agenda_consulta p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+#btn_calcular_tarifa {
+    background-color: #40E0D0; /* Color turquesa de acento */
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px; 
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    font-weight: 700;
+}
+
+#btn_calcular_tarifa:hover {
+    background-color: #38c7b8;
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.citas-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .citas-container h2 {
+            color: #483D8B;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .citas-container p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        /* Contenedor del Calendario (Placeholder) */
+        #calendario-widget {
+            border: 2px dashed #D8BFD8; /* Borde suave */
+            background-color: #F9FAFB;
+            min-height: 500px; /* Espacio para el widget */
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-style: italic;
+            margin-top: 30px;
+        }
+
+        .mensaje-tarifa {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #E6E6FA; /* Lavanda claro */
+            color: #483D8B;
+            border-left: 5px solid #40E0D0; /* Turquesa de acento */
+            text-align: left;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+
+
+        /* ========================================================= */
+/* 1. ESTILOS GENERALES Y RESET - FUTURISTA */
+/* ========================================================= */
+
+:root {
+    --primary: #483D8B;      /* Morado Oscuro */
+    --primary-dark: #2a2356; /* Fondo Oscuro */
+    --accent: #40E0D0;       /* Turquesa Neón */
+    --glass: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Asegúrate de importar esta fuente si puedes */
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); /* Fondo degradado sutil */
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+/* ========================================================= */
+/* 2. HEADER Y NAVEGACIÓN FLOTANTE */
+/* ========================================================= */
+
+header {
+    /* Fondo con degradado y forma curva */
+    background: linear-gradient(120deg, var(--primary) 0%, var(--primary-dark) 100%);
+    box-shadow: var(--shadow);
+    clip-path: ellipse(150% 100% at 50% 0%); /* Efecto curvo futurista */
+    padding-bottom: 50px;
+    position: relative;
+    color: white;
+}
+
+#navPrincipal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    /* Efecto cristal en el menú */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 0 0 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+#navPrincipal img {
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--accent); /* Brillo en el logo */
+    border: 2px solid var(--accent);
+}
+
+.menuItems {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.menuItems li {
+    margin: 0 10px;
+}
+
+.menuItems a {
+    padding: 10px 20px;
+    display: block;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.menuItems a:hover {
+    background: var(--accent);
+    color: var(--primary-dark);
+    box-shadow: 0 0 20px var(--accent); /* Efecto neón al pasar el mouse */
+}
+
+/* ========================================================= */
+/* 3. BANNER PRINCIPAL */
+/* ========================================================= */
+
+/* ========================================================= */
+/* 3. SECCIÓN BANNER PRINCIPAL (CORREGIDO) */
+/* ========================================================= */
+
+#bannerPrincipal {
+    text-align: center;
+    /* Aumentamos el padding para que se vea más amplio e imponente */
+    padding: 100px 20px 140px; 
+    
+    /* --- SOLUCIÓN DEL COLOR --- */
+    /* Forzamos un degradado oscuro e intenso (Morado a Azul Noche) */
+    background: linear-gradient(135deg, var(--primary) 0%, #6e6ed5 100%);
+    
+    /* Aseguramos que el texto base sea blanco */
+    color: white;
+    
+    position: relative;
+    z-index: 1;
+    
+    /* Opcional: Añade una sombra interna sutil */
+    box-shadow: inset 0 -50px 50px -20px rgba(0,0,0,0.3);
+}
+
+#bannerPrincipal h2 {
+    font-size: 3.5em;
+    font-weight: 700;
+    
+    /* Texto con degradado Neón (Blanco brillante a Turquesa) */
+    background: linear-gradient(to right, #ffffff 20%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    margin-bottom: 25px;
+    
+    /* --- CLAVE DE LEGIBILIDAD --- */
+    /* Filtro de sombra (Drop Shadow) que funciona incluso con texto transparente */
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+
+#bannerPrincipal p {
+    font-size: 1.4em;
+    /* Usamos un blanco con ligera transparencia (90%) en lugar de gris */
+    color: rgba(255, 255, 255, 0.95); 
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 300;
+    line-height: 1.6;
+    
+    /* Sombra negra suave detrás del texto para garantizar lectura */
+    text-shadow: 0 2px 5px rgba(135, 78, 78, 0.4);
+}
+
+/* ========================================================= */
+/* 4. CONTENIDO PRINCIPAL (EFECTO TARJETA) */
+/* ========================================================= */
+
+#contenidoPrincipal {
+    max-width: 1200px;
+    margin: -60px auto 40px; /* Subir sobre el header */
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+#presentacionPrincipal {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+}
+
+/* Tarjeta Glassmorphism para "Quiénes Somos" */
+#quienesSomos {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    padding: 40px;
+    background: var(--glass); /* Fondo cristal */
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+#descripcionQuienesSomos h2 {
+    color: var(--primary);
+    border-left: 5px solid var(--accent);
+    padding-left: 15px;
+    font-size: 2em;
+}
+
+#imgQSomos {
+    width: 250px;
+    height: auto;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+#imgQSomos:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* ASIDE - Temas de Interés */
+aside {
+    padding: 30px;
+    background: var(--glass);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+}
+
+aside h2 {
+    color: var(--primary);
+    margin-top: 0;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+aside table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* Espacio entre filas */
+}
+
+aside td {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+aside td:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(64, 224, 208, 0.3);
+}
+
+aside td a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ========================================================= */
+/* 5. SECCIÓN DE CONTACTO */
+/* ========================================================= */
+
+#masInformacionConsulta {
+    text-align: center;
+    padding: 60px 40px;
+    margin-top: 60px;
+    /* Fondo degradado invertido */
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+#masInformacionConsulta h2 {
+    color: var(--primary);
+    font-size: 2em;
+    position: relative;
+    z-index: 2;
+}
+
+#masInformacionConsulta p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Botón Principal */
+#botonContacto, .btn-agendar-final {
+    background: linear-gradient(90deg, var(--primary), #6A5ACD);
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2em;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 10px 20px rgba(72, 61, 139, 0.3);
+    transition: all 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+#botonContacto:hover, .btn-agendar-final:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(72, 61, 139, 0.5);
+    background: linear-gradient(90deg, #6A5ACD, var(--primary));
+}
+
+/* ========================================================= */
+/* 6. FOOTER */
+/* ========================================================= */
+
+#pieDePagina {
+    margin-top: 80px;
+    background: var(--primary-dark);
+    color: #a0a0a0;
+    padding: 60px 20px 20px;
+    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0% 100%); /* Corte angular superior */
+}
+
+#cierre {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#informacionJuridica h4 {
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-size: 1.2em;
+}
+
+#informacionJuridica ul {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+#informacionJuridica a {
+    color: #ccc;
+    transition: color 0.3s;
+}
+
+#informacionJuridica a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+#copyrigth {
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    font-size: 0.9em;
+}
+
+/* ========================================================= */
+/* 7. ESTILOS DEL FORMULARIO (Glassmorphism) */
+/* ========================================================= */
+
+#formularioPrincipal {
+    max-width: 800px;
+    margin: -80px auto 50px;
+    position: relative;
+    z-index: 10;
+}
+
+#form {
+    background: var(--glass);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+}
+
+#form h1 {
+    text-align: center;
+    color: var(--primary);
+}
+
+/* Inputs modernos */
+#form input[type="text"],
+#form input[type="email"],
+#form input[type="number"],
+#form input[type="date"],
+#form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.8);
+    font-size: 1em;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+#form input:focus, #form textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(64, 224, 208, 0.2);
+    outline: none;
+}
+
+/* Opciones Radio/Checkbox personalizadas */
+.opcion-container input {
+    display: none;
+}
+
+.opcion_box {
+    display: block;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center;
+    font-weight: 500;
+    background: white;
+}
+
+.opcion-container input:checked + .opcion_box {
+    border-color: var(--primary);
+    background: #ececf9;
+    color: var(--primary);
+    box-shadow: 0 5px 15px rgba(72, 61, 139, 0.2);
+    transform: scale(1.02);
+}
+
+/* Estilo para Login y Registro */
+.login-container, .registro-container {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+/* --- MEDIA QUERIES (Responsive) --- */
+@media (max-width: 768px) {
+    #presentacionPrincipal {
+        grid-template-columns: 1fr;
+    }
+    
+    #navPrincipal {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .menuItems {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    #bannerPrincipal h2 {
+        font-size: 2.5em;
+    }
+}

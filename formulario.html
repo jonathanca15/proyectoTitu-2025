@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <script src="index.js" defer></script> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psicología para todos</title>
+    </head>
+
+    
+<body>
+    <header>...</header>
+
+    <main id="formularioPrincipal">
+        <div id="form">
+            <h1>Estas preguntas ayudan a un agente o terapeuta a priorizar y entender la necesidad.</h1>
+            <form action="guardar.php" method="POST">
+                <input type="hidden" id="tarifa_calculada_final" name="tarifa_calculada" value="0">
+                
+                <label id="preg1" for="name">Nombre</label>
+                <input type="text" name="name" placeholder="Por favor escribre tu nombre " required>
+
+                <label id="preg2" for="apellidos">Apellidos</label>
+                <input type="text" name="apellidos" placeholder="Por favor escribre tus apellidos "required>
+
+                <label id="preg3" for="email">Correo electronico</label>
+                <input type="email" name="email" placeholder="ejemplo@email.com"required>
+
+                <label id="preg4" for="fechanacimiento">Fecha de nacimiento</label>
+                <input type="date" name="fechanacimiento"required>
+                
+                <hr>
+                <fieldset>
+                    <legend>Género del Usuario:</legend>
+                    <div class="opcion-container">
+                        <input type="radio" name="genero" id="genero_f" value="Femenino" required>
+                        <label for="genero_f" class="opcion_box">Femenino</label>
+                    </div>
+                    <div class="opcion-container">
+                        <input type="radio" name="genero" id="genero_m" value="Masculino" required>
+                        <label for="genero_m" class="opcion_box" >Masculino</label>
+                    </div>
+                    <div class="opcion-container">
+                        <input type="radio" name="genero" id="genero_otro" value="Otro" required>
+                        <label for="genero_otro" class="opcion_box">Otro</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Situacion laboral:</legend>
+                    <div class="opcion-container"><input type="radio" name="situacion_laboral" id="laboral_tc" value="tiempo.completo"><label for="laboral_tc" class="opcion_box">Empleado de tiempo completo</label></div>
+                    <div class="opcion-container"><input type="radio" name="situacion_laboral" id="laboral_mt" value="medio_tiempo"><label for="laboral_mt" class="opcion_box">Empleado de medio tiempo</label></div>
+                    <div class="opcion-container"><input type="radio" name="situacion_laboral" id="laboral_est" value="estudiante"><label for="laboral_est" class="opcion_box">Estudiante</label></div>
+                    <div class="opcion-container"><input type="radio" name="situacion_laboral" id="laboral_des" value="desempleado"><label for="laboral_des" class="opcion_box">Desempleado</label></div>
+                    <div class="opcion-container"><input type="radio" name="situacion_laboral" id="laboral_jub" value="jubilado"><label for="laboral_jub" class="opcion_box">Jubilado/pensionado</label></div>
+                    <div class="opcion-container"><input type="radio" name="situacion_laboral" id="laboral_ind" value="independiente"><label for="laboral_ind" class="opcion_box">Independiente</label></div>
+                </fieldset>
+
+                <label for="ingreso_mensual">Ingreso Neto Mensual Estimado:</label>
+                <input type="number" id="ingreso_mensual" name="ingreso_mensual" min="0" placeholder="Ej: 800 (Solo el número)" required>
+
+                <label for="dependientes_cant">¿Cuántas personas dependen economicamente de tu ingreso?</label>
+                <input type="number" min="0" value="0" id="dependientes_cant" name="dependientes_cant" required>
+                <div id="parentesco_contenedor" style="display:none; margin-top: 15px;" > 
+                    <h4>Detalle del parentesco</h4>
+                    <p>Por favor, especifica el parentesco de las personas dependientes </p>
+                    <textarea id="parentesco_detalle" rows="3" name="parentesco_detalle" placeholder="Ej: 2 hijos y 1 padre."></textarea>
+                </div>
+
+                <label for="cobertura_si">¿Cuentas con un seguro de salud o sistema público que cubra apoyo psicologico?</label>
+                <div class="opcion-container">
+                    <input type="radio" name="cobertura_psicologica" id="cobertura_si" value="si"required>
+                    <label for="cobertura_si" class="opcion_box">SI</label>
+                </div>
+                <div class="opcion-container">
+                    <input type="radio" name="cobertura_psicologica" id="cobertura_no" value="no"required>
+                    <label for="cobertura_no" class="opcion_box">NO</label>
+                </div>
+                <div id="detalle_cobertura_contenedor" style="display:none; margin-top: 15px;">
+                    <h4>Detalle del servicio con el que cuenta</h4>
+                    <p>Por favor, especifica el servicio con el que cuenta </p>
+                    <textarea id="detalle_cobertura" rows="3" name="detalle_cobertura" placeholder="Ej: IMSS, ISSSTE...."></textarea> 
+                </div>
+                
+                <hr>
+
+                <fieldset>
+                    <legend>¿Cuál es la principal razón por la que estás buscando apoyo psicológico?</legend>
+                    <div class="opcion-container"><input type="radio" name="motivo_principal" id="motivo_ansiedad" value="Ansiedad/Estrés"><label for="motivo_ansiedad" class="opcion_box"required>Ansiedad/Estrés</label></div>
+                    <div class="opcion-container"><input type="radio" name="motivo_principal" id="motivo_depre" value="Depresión/Tristeza"><label for="motivo_depre" class="opcion_box">Depresión/Tristeza</label></div>
+                    <div class="opcion-container"><input type="radio" name="motivo_principal" id="motivo_pareja" value="Problemas de pareja"><label for="motivo_pareja" class="opcion_box">Problemas de pareja</label></div>
+                    <div class="opcion-container"><input type="radio" name="motivo_principal" id="motivo_duelo" value="Duelo"><label for="motivo_duelo" class="opcion_box">Duelo</label></div>
+                    <div class="opcion-container"><input type="radio" name="motivo_principal" id="motivo_emociones" value="Manejo de emociones"><label for="motivo_emociones" class="opcion_box">Manejo de emociones</label></div>
+                    <div class="opcion-container"><input type="radio" name="motivo_principal" id="motivo_autoconoc" value="Autoconocimiento"><label for="motivo_autoconoc" class="opcion_box">Autoconocimiento</label></div>
+                    <div class="opcion-container">
+                        <input type="radio" name="motivo_principal" id="motivo_otro" value="OTRO">
+                        <label for="motivo_otro" class="opcion_box">OTRO</label>
+                    </div>
+                    <div id="motivo_otro_contenedor" style="display:none; margin-top: 10px;">
+                        <textarea id="motivo_otro_detalle" name="motivo_otro_detalle" rows="2" placeholder="Describe tu motivo principal..."></textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>¿Desde hace cuánto tiempo has estado experimentando este problema o malestar?</legend>
+                    <div class="opcion-container"><input type="radio" name="duracion_malestar" id="dur_1m" value="Menos de 1 mes"><label for="dur_1m" class="opcion_box">Menos de 1 mes</label></div>
+                    <div class="opcion-container"><input type="radio" name="duracion_malestar" id="dur_6m" value="1 a 6 meses"><label for="dur_6m" class="opcion_box">1 a 6 meses</label></div>
+                    <div class="opcion-container"><input type="radio" name="duracion_malestar" id="dur_6mplus" value="Más de 6 meses"><label for="dur_6mplus" class="opcion_box">Más de 6 meses</label></div>
+                    <div class="opcion-container"><input type="radio" name="duracion_malestar" id="dur_1a" value="Más de 1 año"><label for="dur_1a" class="opcion_box">Más de 1 año</label></div>
+                </fieldset>
+
+                <label for="urgencia">¿Qué tan urgente sientes que es iniciar la terapia?</label>
+                <input type="number" id="urgencia" name="urgencia" min="1" max="5" placeholder="1 (Baja) a 5 (Máxima urgencia)" required>
+
+                <label for="afectacion_diaria">En una escala del 1 al 10, ¿cuánto está afectando este problema tu vida diaria?</label>
+                <input type="number" id="afectacion_diaria" name="afectacion_diaria" min="1" max="10" placeholder="1 a 10"required>
+
+                <fieldset>
+                    <legend>Durante la última semana, ¿con qué frecuencia te has sentido con el ánimo bajo, triste o sin energía?</legend>
+                    <div class="opcion-container"><input type="radio" name="frecuencia_animo" id="animo_nunca" value="Nunca"><label for="animo_nunca" class="opcion_box">Nunca</label></div>
+                    <div class="opcion-container"><input type="radio" name="frecuencia_animo" id="animo_pocos" value="Pocos días"><label for="animo_pocos" class="opcion_box">Pocos días</label></div>
+                    <div class="opcion-container"><input type="radio" name="frecuencia_animo" id="animo_varios" value="Varios días"><label for="animo_varios" class="opcion_box">Varios días</label></div>
+                    <div class="opcion-container"><input type="radio" name="frecuencia_animo" id="animo_casi" value="Casi todos los días"><label for="animo_casi" class="opcion_box">Casi todos los días</label></div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>¿Has notado cambios en tu patrón de sueño o concentración?</legend>
+                    <div class="opcion-container">
+                        <input type="radio" name="cambio_sueno_conc" id="sueno_si" value="si">
+                        <label for="sueno_si" class="opcion_box">SÍ</label>
+                    </div>
+                    <div class="opcion-container">
+                        <input type="radio" name="cambio_sueno_conc" id="sueno_no" value="no">
+                        <label for="sueno_no" class="opcion_box">NO</label>
+                    </div>
+                    <div id="sueno_detalle_contenedor" style="display:none; margin-top: 10px;">
+                        <textarea id="sueno_detalle" name="sueno_detalle" rows="2" placeholder="Describe los cambios (ej: duermo 3 horas o me distraigo fácilmente)."></textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>¿Has tomado terapia psicológica o psiquiátrica anteriormente?</legend>
+                    <div class="opcion-container">
+                        <input type="radio" name="terapia_previa" id="terapia_si" value="si">
+                        <label for="terapia_si" class="opcion_box">SÍ</label>
+                    </div>
+                    <div class="opcion-container">
+                        <input type="radio" name="terapia_previa" id="terapia_no" value="no">
+                        <label for="terapia_no" class="opcion_box">NO</label>
+                    </div>
+                    <div id="terapia_detalle_contenedor" style="display:none; margin-top: 10px;">
+                        <textarea id="terapia_detalle" name="terapia_detalle" rows="2" placeholder="¿Qué tipo de terapia fue (ej. Cognitivo-Conductual, Psicoanálisis)?"></textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>¿Actualmente estás tomando algún medicamento recetado para tu salud mental?</legend>
+                    <div class="opcion-container"><input type="radio" name="tomando_medicamento" id="med_si" value="si"><label for="med_si" class="opcion_box">SÍ</label></div>
+                    <div class="opcion-container"><input type="radio" name="tomando_medicamento" id="med_no" value="no"><label for="med_no" class="opcion_box">NO</label></div>
+                </fieldset>
+                
+                <label for="objetivo_terapia">¿Qué resultado específico esperas obtener de la terapia psicológica?</label>
+                <textarea id="objetivo_terapia" name="objetivo_terapia" rows="3" placeholder="Ej: Aprender a manejar mi ansiedad, Superar el duelo, Mejorar mi comunicación." required></textarea>
+                
+                <fieldset>
+                    <legend>¿Qué horario o días de la semana te resultarían ideales para agendar una sesión? (Selección Múltiple)</legend>
+                    <div class="opcion-container"><input type="checkbox" name="horario_preferido" id="hora_manana" value="Mañanas"><label for="hora_manana" class="opcion_box">Mañanas</label></div>
+                    <div class="opcion-container"><input type="checkbox" name="horario_preferido" id="hora_tardes" value="Tardes"><label for="hora_tardes" class="opcion_box">Tardes</label></div>
+                    <div class="opcion-container"><input type="checkbox" name="horario_preferido" id="hora_noches" value="Noches"><label for="hora_noches" class="opcion_box">Noches</label></div>
+                    <div class="opcion-container"><input type="checkbox" name="horario_preferido" id="hora_fines" value="Fines de semana"><label for="hora_fines" class="opcion_box">Fines de semana</label></div>
+                </fieldset>
+                
+                <hr>
+
+                <section id="agenda_consulta">
+                    <h2>¡Listo! ¿Deseas agendar tu consulta ahora?</h2>
+                    <p>Al hacer clic en "Calcular Tarifa" se procesarán tus respuestas socioeconómicas para ofrecerte el mejor costo.</p>
+
+                    <button type="submit" id="btn_calcular_tarifa">Calcular Tarifa y Agendar</button>
+                    
+                    <div id="resultado_costo" style="margin-top: 20px; font-weight: bold;">
+                        </div>
+                </section>
+                
+            </form>
+        </div>
+        </main> 
+</body>
+</html>

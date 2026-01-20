@@ -1,0 +1,268 @@
+:root {
+            --primary: #483D8B; /* Morado Oscuro */
+            --accent: #40E0D0; /* Turquesa */
+            --secondary-accent: #FF00FF; /* Magenta neón para el dinamismo del TDAH */
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top left, #f3f4f6, #e0e7ff);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER DINÁMICO --- */
+        .hero-section {
+            position: relative;
+            height: 85vh;
+            background: linear-gradient(120deg, #2a2356 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+            /* Corte angular agresivo para representar velocidad/cambio */
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+        }
+
+        /* Partículas de movimiento */
+        .particle {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: moveParticles 20s infinite linear;
+        }
+        .p1 { width: 10px; height: 10px; top: 20%; left: 10%; animation-duration: 15s; }
+        .p2 { width: 60px; height: 60px; top: 70%; left: 80%; background: var(--secondary-accent); filter: blur(20px); animation-duration: 25s; }
+        .p3 { width: 150px; height: 150px; top: 40%; left: 40%; background: var(--primary); filter: blur(60px); mix-blend-mode: overlay; }
+
+        @keyframes moveParticles {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 50px) rotate(90deg); }
+            50% { transform: translate(0, 100px) rotate(180deg); }
+            75% { transform: translate(-100px, 50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .hero-content {
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 30px;
+            /* Efecto Glitch sutil en el contenedor */
+            backdrop-filter: blur(3px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 5rem;
+            margin: 0;
+            line-height: 1;
+            background: linear-gradient(90deg, #fff, var(--accent), var(--secondary-accent));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 5s linear infinite;
+        }
+
+        @keyframes textShine {
+            to { background-position: 200% center; }
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #e0e0e0;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        .nav-back {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 10;
+        }
+        .nav-back a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+        .nav-back a:hover { background: var(--accent); color: var(--primary); }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        .container {
+            max-width: 1200px;
+            margin: -80px auto 80px;
+            position: relative;
+            z-index: 5;
+            padding: 0 20px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.03) translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 30px 60px rgba(64, 224, 208, 0.2);
+        }
+
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .glass-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .card-body h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon-bg {
+            background: rgba(72, 61, 139, 0.1);
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 10px;
+            color: var(--accent);
+        }
+
+        /* --- SECCIÓN DE "SUPERPODERES" Y RETOS --- */
+        .split-section {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .split-section { grid-template-columns: 1fr; }
+        }
+
+        .split-box {
+            padding: 50px;
+            position: relative;
+        }
+
+        .split-left {
+            background: #fff;
+            color: var(--primary);
+        }
+
+        .split-right {
+            background: #2a2356;
+            color: white;
+        }
+
+        .trait-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .trait-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .trait-list li i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .split-left .trait-list li i { color: #ff6b6b; } /* Retos en rojo suave */
+        .split-right .trait-list li i { color: var(--accent); } /* Poderes en turquesa */
+
+        /* --- CTA FUTURISTA --- */
+        .cta-wrapper {
+            text-align: center;
+            margin: 80px 0;
+            position: relative;
+        }
+
+        .btn-neon {
+            position: relative;
+            display: inline-block;
+            padding: 20px 50px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            overflow: hidden;
+            transition: 0.2s;
+            font-weight: bold;
+            background: #2a2356;
+            border-radius: 5px;
+            box-shadow: 0 0 10px #2a2356;
+        }
+
+        .btn-neon:hover {
+            color: #111;
+            background: var(--accent);
+            box-shadow: 0 0 50px var(--accent);
+            transition-delay: 0.1s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #1a1a2e;
+            color: #777;
+        }

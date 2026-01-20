@@ -1,0 +1,12 @@
+{
+    "require": {
+        "kreait/firebase-php": "^7.0",
+        "google/cloud-firestore": "^1.54"
+
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        }
+    }
+}
