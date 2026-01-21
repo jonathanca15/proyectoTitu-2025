@@ -94,8 +94,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
     // ===============================================
     // LÓGICA 6: CÁLCULO DE TARIFA (ESQUELETO)
     // ===============================================
-    // LÓGICA 6: CÁLCULO DE TARIFA (FINAL)
-    // ===============================================
     
     const formulario = document.querySelector('form');
     const resultadoDiv = document.getElementById('resultado_costo');
@@ -110,24 +108,23 @@ document.addEventListener('DOMContentLoaded', (event) => {
         
         // --- 1. Obtener Datos Socioeconómicos ---
         
-        // **IMPORTANTE: Obtener el valor del INPUT de ingreso**
         const ingresoInput = document.getElementById('ingreso_mensual')?.value;
         const situacionLaboral = document.querySelector('input[name="situacion_laboral"]:checked')?.value;
         const dependientes = parseInt(document.getElementById('dependientes_cant')?.value) || 0;
         const esAmaDeCasa = document.getElementById('rol_ama_casa_cb')?.checked || false;
 
 
-        // 1.1. Validar y Parsear Ingreso
+        //  Validar y Parsear Ingreso
         const ingreso = parseFloat(ingresoInput);
         
         if (isNaN(ingreso) || ingresoInput.trim() === '' || ingreso < 0) {
             resultadoDiv.innerHTML = `<p style="color: red; font-weight: bold;">⚠️ Por favor, introduce tu Ingreso Neto Mensual (debe ser un número) para calcular la tarifa.</p>`;
-            return; // Detiene el cálculo si falta el ingreso
+            return; 
         }
 
-        // --- 2. Aplicar Lógica de Descuento ---
+        // 2. Aplicar Lógica de Descuento 
         
-        // A. Condición de Gratuidad por AMA DE CASA (Máxima Prioridad)
+        // A. Descuento por Rol de Ama de Casa
         if (esAmaDeCasa) {
             factorDescuento = 1.0; // 100% de descuento (Gratuito)
         } 
@@ -146,18 +143,17 @@ document.addEventListener('DOMContentLoaded', (event) => {
             factorDescuento += Math.min((dependientes) * 0.05, 0.20); 
         }
 
-        // --- 3. Calcular Costo Final ---
+        // 3. Calcular Costo Final
         
         factorDescuento = Math.min(factorDescuento, 1.0);
         costoFinal = COSTO_MAXIMO * (1 - factorDescuento);
         costoFinal = Math.round(costoFinal); 
         
-        // 🚨 PASO CLAVE: ACTUALIZAR EL CAMPO OCULTO PARA PHP
+        // ACTUALIZAR EL CAMPO OCULTO PARA PHP
         const campoOcultoTarifa = document.getElementById('tarifa_calculada_final'); 
         campoOcultoTarifa.value = costoFinal; // Envía el valor a PHP
-        // ----------------------------------------------------
         
-        // --- 4. Mostrar Resultado ---
+        // 4. Mostrar Resultado
         
         if (costoFinal === 0) {
             resultadoDiv.innerHTML = `

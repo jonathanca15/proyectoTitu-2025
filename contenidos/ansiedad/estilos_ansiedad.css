@@ -1,6 +1,6 @@
  :root { /*#483D8B*/
-            --primary: #D8BFD8; /* Morado Oscuro */
-            --accent: #40E0D0; /* Turquesa */
+            --primary: #D8BFD8; 
+            --accent: #40E0D0; 
             --glass: rgba(255, 255, 255, 0.85);
             --glass-border: rgba(255, 255, 255, 0.3);
             --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
@@ -15,7 +15,7 @@
             overflow-x: hidden;
         }
 
-        /* --- HEADER FUTURISTA --- */
+        /* HEADER FUTURISTA */
         .hero-section {
             position: relative;
             height: 80vh;
@@ -28,7 +28,7 @@
             clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
         }
 
-        /* Elementos flotantes de fondo (Orbes) */
+        /* Elementos flotantes de fondo */
         .orb {
             position: absolute;
             border-radius: 50%;
@@ -69,7 +69,7 @@
             color: #e0e0e0;
         }
 
-        /* --- NAVEGACIÓN FLOTANTE --- */
+        /*  NAVEGACIÓN FLOTANTE  */
         .nav-back {
             position: absolute;
             top: 30px;
@@ -91,10 +91,10 @@
         }
         .nav-back a:hover { background: var(--accent); color: var(--primary); }
 
-        /* --- CONTENIDO PRINCIPAL (GLASSMORPHISM) --- */
+        /* CONTENIDO PRINCIPAL */
         .container {
             max-width: 1200px;
-            margin: -100px auto 50px; /* Subir sobre el header */
+            margin: -100px auto 50px; 
             position: relative;
             z-index: 3;
             padding: 0 20px;
@@ -159,7 +159,7 @@
             transform: scale(1.05);
         }
 
-        /* --- SECCIÓN "SINTOMAS" (Estilo Matrix/Datos) --- */
+        /* SECCIÓN SINTOMAS */
         .data-section {
             margin-top: 60px;
             padding: 40px;
@@ -189,7 +189,7 @@
         .symptom-box h4 { color: var(--primary); margin-bottom: 5px; }
         .symptom-box span { color: #888; font-size: 0.9em; }
 
-        /* --- BOTÓN DE ACCIÓN --- */
+        /* BOTÓN DE ACCIÓN  */
         .cta-box {
             text-align: center;
             margin: 80px 0;
@@ -229,7 +229,7 @@
             box-shadow: 0 15px 40px rgba(64, 224, 208, 0.6);
         }
 
-        /* --- FOOTER SIMPLE --- */
+        /* FOOTER SIMPLE */
         footer {
             text-align: center;
             padding: 20px;

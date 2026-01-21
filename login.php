@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="styles.css"> 
     
     <style>
-        /* Estilos específicos para la caja de login - Manteniendo la consistencia visual */
+        /* Estilos específicos para la caja de login  */
         .login-container {
             max-width: 400px;
             margin: 80px auto;
@@ -19,7 +19,7 @@
             text-align: center;
         }
         .login-container h2 {
-            color: #483D8B; /* Morado Oscuro */
+            color: #483D8B; 
             margin-bottom: 30px;
         }
         .login-container input[type="email"], 
@@ -30,14 +30,14 @@
             border: 1px solid #ccc;
             border-radius: 6px;
             box-sizing: border-box;
-            font-size: 1em; /* Asegura buena legibilidad */
+            font-size: 1em; 
         }
         .login-container button {
-            background-color: #40E0D0; /* Turquesa de acento */
+            background-color: #40E0D0; 
             color: white;
             padding: 12px 25px;
             border: none;
-            border-radius: 50px; /* Botón redondeado */
+            border-radius: 50px; 
             font-size: 1.1em;
             font-weight: 600;
             cursor: pointer;

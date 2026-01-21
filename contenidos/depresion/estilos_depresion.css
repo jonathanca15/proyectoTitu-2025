@@ -1,6 +1,6 @@
 :root {
-            --primary: #483D8B; /* Morado Oscuro */
-            --accent: #40E0D0; /* Turquesa */
+            --primary: #483D8B; 
+            --accent: #40E0D0; 
             --dark-bg: #2a2356;
             --glass: rgba(255, 255, 255, 0.75);
             --glass-border: rgba(255, 255, 255, 0.4);
@@ -16,7 +16,7 @@
             overflow-x: hidden;
         }
 
-        /* --- HEADER INMERSIVO --- */
+        /*  HEADER INMERSIVO  */
         .hero-section {
             position: relative;
             height: 85vh;
@@ -26,11 +26,9 @@
             justify-content: center;
             overflow: hidden;
             color: white;
-            /* Forma curva futurista */
             clip-path: ellipse(150% 100% at 50% 0%);
         }
 
-        /* Orbes de energía (Animación suave) */
         .energy-orb {
             position: absolute;
             border-radius: 50%;
@@ -76,7 +74,7 @@
             margin-top: 15px;
         }
 
-        /* --- NAVEGACIÓN --- */
+        /*  NAVEGACIÓN  */
         .nav-back {
             position: absolute;
             top: 40px;
@@ -103,10 +101,10 @@
             transform: translateX(-5px);
         }
 
-        /* --- CARDS FLOTANTES --- */
+        /*  CARDS FLOTANTES */
         .container {
             max-width: 1200px;
-            margin: -120px auto 80px; /* Superposición */
+            margin: -120px auto 80px; 
             position: relative;
             z-index: 5;
             padding: 0 25px;
@@ -182,7 +180,7 @@
             font-size: 1.05rem;
         }
 
-        /* --- SECCIÓN DATOS (MODO OSCURO PARCIAL) --- */
+        /* SECCIÓN DATOS */
         .dark-section {
             background: #1a1a2e;
             color: white;
@@ -245,7 +243,7 @@
             color: var(--accent);
         }
 
-        /* --- CALL TO ACTION --- */
+        /* CALL TO ACTION */
         .cta-section {
             text-align: center;
             padding: 100px 20px;

@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Asegurar que solo se procese la petición POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: registro.php');
     exit;
@@ -32,13 +31,11 @@ $project_id = 'pagpsic';
 
 try {
   
-
     $factory = (new Factory)
         ->withServiceAccount($credenciales_json)
         ->withProjectId($project_id);
 
     $auth = $factory->createAuth();
-    
     
 } catch (\Exception $e) {
     
@@ -63,7 +60,6 @@ if (!$nombre || !$email || empty($password) || empty($password_confirm)) {
     exit;
 }
 
-
 if ($password !== $password_confirm) {
     header('Location: registro.php?error=password_match');
     exit;
@@ -74,17 +70,17 @@ if ($password !== $password_confirm) {
 // =========================================================
 
 try {
-    // 🛑 ESTE BLOQUE ES LA CLAVE: Firebase Authentication crea el usuario de forma segura.
+    // Firebase Authentication crea el usuario de forma segura.
     $userProperties = [
         'email' => $email,
-        'password' => $password, // Firebase hashea la contraseña por ti
+        'password' => $password, 
         'displayName' => $nombre,
     ];
     
     // CREAR USUARIO
     $auth->createUser($userProperties);
     
-    // ÉXITO: Redireccionar al login
+    // Redireccionar al login
     header('Location: login.php?success=registro'); 
     exit;
     
@@ -97,7 +93,7 @@ try {
     exit;
 
 } catch (\Exception $e) {
-    // El problema de conexión o credenciales (si la conexión falló arriba)
+    // 
     error_log("Firebase Auth Error: " . $e->getMessage()); 
     header('Location: registro.php?error=fallo_servidor');
     exit;

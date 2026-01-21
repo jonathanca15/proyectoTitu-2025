@@ -6,7 +6,7 @@ session_start();
 ini_set('display_errors', 1); 
 error_reporting(E_ALL); 
 
-// Asegurar que solo se procese la petición POST
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: login.php');
     exit;
@@ -26,21 +26,18 @@ require $autoload_path;
 
 use Kreait\Firebase\Factory; 
 
-// --- Configuración de Credenciales ---
+// Configuración de Credenciales
 $credenciales_json = __DIR__ . '/firebase-key.json'; 
 $project_id = 'pagpsic'; 
 $coleccion_usuarios = 'usuarios'; 
 
 
-// =========================================================
-// 2. INICIALIZACIÓN DE FIRESTORE (SOLUCIÓN DE INYECCIÓN)
-// =========================================================
+// ================================
+// 2. INICIALIZACIÓN DE FIRESTORE
+// ================================
 
 try {
-    // 1. Definir la configuración de Guzzle para omitir la verificación SSL
-    //$http_config = ['verify' => false]; 
-    //$http_client = new \GuzzleHttp\Client($http_config); 
-
+    
     $factory = (new Factory)
         ->withServiceAccount($credenciales_json)
         ->withProjectId($project_id);
@@ -48,14 +45,14 @@ try {
     $firestore = $factory->createFirestore()->database(); 
     
 } catch (\Exception $e) {
-    // ... (Manejo de errOR Si la conexión falla, se redirige al login
+    // redirección en caso de fallo crítico al inicializar Firestore
     header('Location: login.php?error=fallo_servidor'); 
     error_log("FIREBASE ERROR: " . $e->getMessage()); 
     exit;
 }
-// =========================================================
+// ==============================
 // 3. OBTENER Y SANITIZAR DATOS
-// =========================================================
+// =============================
 
 $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
 $password = $_POST['password'] ?? '';
@@ -65,9 +62,9 @@ if (!$email || empty($password)) {
     exit;
 }
 
-// =========================================================
+// ===========================================
 // 4. BUSCAR USUARIO Y VERIFICAR CONTRASEÑA
-// =========================================================
+// ===========================================
 
 try {
     $usuarios_collection = $firestore->collection($coleccion_usuarios);
@@ -84,16 +81,16 @@ try {
     
     $password_hashed = $datos_usuario['password'] ?? '';
     
-    // Verificación de integridad de hash (si no es un hash válido)
+    // Verifica1ón básica del hash de la contraseña
     if (empty($password_hashed) || !is_string($password_hashed) || strlen($password_hashed) < 60) {
         header('Location: login.php?error=fallo_datos_usuario'); 
         exit;
     }
-    
-    // **VERIFICACIÓN CRÍTICA**: Comparar la contraseña ingresada con el hash guardado
+
+    // Comparación de contraseña
     if (password_verify($password, $password_hashed)) {
         
-        // ÉXITO: Iniciar sesión y establecer variables
+        
         $_SESSION['logged_in'] = true;
         $_SESSION['user_email'] = $email;
         $_SESSION['user_name'] = $datos_usuario['nombre'] ?? 'Usuario'; 
@@ -101,7 +98,7 @@ try {
         
         // REDIRECCIÓN FINAL EXITOSA
         header('Location: mi_cuenta.php'); 
-       // echo "<script>window.location.href = 'mi_cuenta.php';</script>"; 
+       
         exit;
         
     } else {

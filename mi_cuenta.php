@@ -9,10 +9,9 @@ if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
 
 // Los datos del usuario (email, nombre) ya están en la sesión desde procesar_login.php
 $nombre_usuario = $_SESSION['user_name'] ?? 'Usuario';
-$email_usuario = $_SESSION['user_email'] ?? 'N/A';
+$email_usuario = $_SESSION['user_email'] ?? 'N/A';s
 
 // 2. Aquí iría el código para consultar Firestore si necesitaras datos que NO están en la sesión
-// Por ahora, usamos solo los datos de la sesión para la fluidez.
 
 ?>
 <!DOCTYPE html>

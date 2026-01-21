@@ -318,35 +318,32 @@ label .peg1{
     border: 1px dashed #ccc;
     border-radius: 5px;
 }
-/*///////////////////////////////////
-/////////////////////////////////////////////////////
-//////////////////////////////////////////////////*/
 
-/* ========================================================= */
+/* =============================================== */
 /* FORMULARIO Y CAMPOS DE TEXTO */
-/* ========================================================= */
+/* ======================================= */
 
 /* Contenedor principal del formulario */
 #formularioPrincipal {
-    max-width: 900px; /* Reducimos el ancho para centrar el formulario */
+    max-width: 900px; 
     margin: 40px auto;
     padding: 20px;
-    background-color: white; /* Fondo blanco para la caja del formulario */
+    background-color: white; 
     border-radius: 12px;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); 
 }
 
 #form h1 {
-    color: #483D8B; /* Título principal en el color primario */
+    color: #483D8B; 
     font-size: 1.8em;
-    border-bottom: 2px solid #E6E6FA; /* Línea separadora suave */
+    border-bottom: 2px solid #E6E6FA; 
     padding-bottom: 15px;
     margin-bottom: 30px;
 }
 
 /* Estilo para las etiquetas (labels) de preguntas */
 #form label {
-    display: block; /* Ocupa todo el ancho */
+    display: block; 
     margin-top: 20px;
     margin-bottom: 8px;
     color: #483D8B;
@@ -364,17 +361,16 @@ label .peg1{
     margin-bottom: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
-    box-sizing: border-box; /* Asegura que el padding no aumente el ancho total */
+    box-sizing: border-box; 
     font-size: 1em;
     transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-/* Efecto de foco (cuando el usuario está escribiendo) */
 #form input:focus,
 #form textarea:focus {
-    border-color: #40E0D0; /* Borde de color turquesa */
+    border-color: #40E0D0; 
     box-shadow: 0 0 5px rgba(64, 224, 208, 0.5);
-    outline: none; /* Elimina el foco predeterminado del navegador */
+    outline: none; 
 }
 
 /* Estilo para los contenedores de detalle condicional */
@@ -406,7 +402,7 @@ label .peg1{
     text-align: center;
     padding: 30px 20px;
     margin-top: 30px;
-    background-color: #F0FFF0; /* Un color muy suave para resaltar esta sección */
+    background-color: #F0FFF0; 
     border: 1px solid #40E0D0;
     border-radius: 10px;
 }
@@ -423,7 +419,7 @@ label .peg1{
 }
 
 #btn_calcular_tarifa {
-    background-color: #40E0D0; /* Color turquesa de acento */
+    background-color: #40E0D0; 
     color: white;
     padding: 15px 40px;
     border: none;
@@ -463,9 +459,9 @@ label .peg1{
 
         /* Contenedor del Calendario (Placeholder) */
         #calendario-widget {
-            border: 2px dashed #D8BFD8; /* Borde suave */
+            border: 2px dashed #D8BFD8; 
             background-color: #F9FAFB;
-            min-height: 500px; /* Espacio para el widget */
+            min-height: 500px;
             border-radius: 8px;
             display: flex;
             align-items: center;
@@ -478,9 +474,9 @@ label .peg1{
         .mensaje-tarifa {
             margin-top: 25px;
             padding: 15px;
-            background-color: #E6E6FA; /* Lavanda claro */
+            background-color: #E6E6FA; 
             color: #483D8B;
-            border-left: 5px solid #40E0D0; /* Turquesa de acento */
+            border-left: 5px solid #40E0D0;
             text-align: left;
             font-weight: bold;
             border-radius: 4px;
@@ -488,24 +484,24 @@ label .peg1{
 
 
 
-        /* ========================================================= */
-/* 1. ESTILOS GENERALES Y RESET - FUTURISTA */
-/* ========================================================= */
+/* ============================================= */
+/* 1. ESTILOS GENERALES Y RESET  */
+/* ============================================= */
 
 :root {
-    --primary: #483D8B;      /* Morado Oscuro */
-    --primary-dark: #2a2356; /* Fondo Oscuro */
-    --accent: #40E0D0;       /* Turquesa Neón */
+    --primary: #483D8B;      
+    --primary-dark: #2a2356; 
+    --accent: #40E0D0;       
     --glass: rgba(255, 255, 255, 0.9);
     --glass-border: rgba(255, 255, 255, 0.5);
     --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
 }
 
 body {
-    font-family: 'Poppins', sans-serif; /* Asegúrate de importar esta fuente si puedes */
+    font-family: 'Poppins', sans-serif; 
     margin: 0;
     padding: 0;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); /* Fondo degradado sutil */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
     color: #333;
     line-height: 1.6;
     overflow-x: hidden;
@@ -517,15 +513,15 @@ a {
     transition: color 0.3s ease;
 }
 
-/* ========================================================= */
+/* =============================================== */
 /* 2. HEADER Y NAVEGACIÓN FLOTANTE */
-/* ========================================================= */
+/* =============================================== */
 
 header {
-    /* Fondo con degradado y forma curva */
+    
     background: linear-gradient(120deg, var(--primary) 0%, var(--primary-dark) 100%);
     box-shadow: var(--shadow);
-    clip-path: ellipse(150% 100% at 50% 0%); /* Efecto curvo futurista */
+    clip-path: ellipse(150% 100% at 50% 0%); 
     padding-bottom: 50px;
     position: relative;
     color: white;
@@ -538,7 +534,6 @@ header {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px 40px;
-    /* Efecto cristal en el menú */
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     border-radius: 0 0 20px 20px;
@@ -547,7 +542,7 @@ header {
 
 #navPrincipal img {
     border-radius: 50%;
-    box-shadow: 0 0 15px var(--accent); /* Brillo en el logo */
+    box-shadow: 0 0 15px var(--accent); 
     border: 2px solid var(--accent);
 }
 
@@ -575,72 +570,50 @@ header {
 .menuItems a:hover {
     background: var(--accent);
     color: var(--primary-dark);
-    box-shadow: 0 0 20px var(--accent); /* Efecto neón al pasar el mouse */
+    box-shadow: 0 0 20px var(--accent);
 }
 
 /* ========================================================= */
-/* 3. BANNER PRINCIPAL */
-/* ========================================================= */
-
-/* ========================================================= */
-/* 3. SECCIÓN BANNER PRINCIPAL (CORREGIDO) */
+/* 3. SECCIÓN BANNER PRINCIPAL */
 /* ========================================================= */
 
 #bannerPrincipal {
     text-align: center;
-    /* Aumentamos el padding para que se vea más amplio e imponente */
     padding: 100px 20px 140px; 
-    
-    /* --- SOLUCIÓN DEL COLOR --- */
-    /* Forzamos un degradado oscuro e intenso (Morado a Azul Noche) */
     background: linear-gradient(135deg, var(--primary) 0%, #6e6ed5 100%);
-    
-    /* Aseguramos que el texto base sea blanco */
     color: white;
-    
     position: relative;
     z-index: 1;
-    
-    /* Opcional: Añade una sombra interna sutil */
     box-shadow: inset 0 -50px 50px -20px rgba(0,0,0,0.3);
 }
 
 #bannerPrincipal h2 {
     font-size: 3.5em;
     font-weight: 700;
-    
-    /* Texto con degradado Neón (Blanco brillante a Turquesa) */
     background: linear-gradient(to right, #ffffff 20%, var(--accent) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    
     margin-bottom: 25px;
-    
-    /* --- CLAVE DE LEGIBILIDAD --- */
-    /* Filtro de sombra (Drop Shadow) que funciona incluso con texto transparente */
     filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
 }
 
 #bannerPrincipal p {
     font-size: 1.4em;
-    /* Usamos un blanco con ligera transparencia (90%) en lugar de gris */
     color: rgba(255, 255, 255, 0.95); 
     max-width: 800px;
     margin: 0 auto;
     font-weight: 300;
     line-height: 1.6;
-    
-    /* Sombra negra suave detrás del texto para garantizar lectura */
     text-shadow: 0 2px 5px rgba(135, 78, 78, 0.4);
 }
 
-/* ========================================================= */
-/* 4. CONTENIDO PRINCIPAL (EFECTO TARJETA) */
-/* ========================================================= */
+/* ============================================= */
+/* 4. CONTENIDO PRINCIPAL  */
+/* ============================================= */
 
 #contenidoPrincipal {
     max-width: 1200px;
-    margin: -60px auto 40px; /* Subir sobre el header */
+    margin: -60px auto 40px; 
     padding: 0 20px;
     position: relative;
     z-index: 10;
@@ -658,7 +631,7 @@ header {
     gap: 30px;
     align-items: center;
     padding: 40px;
-    background: var(--glass); /* Fondo cristal */
+    background: var(--glass); 
     border-radius: 20px;
     border: 1px solid var(--glass-border);
     box-shadow: var(--shadow);
@@ -705,7 +678,7 @@ aside h2 {
 aside table {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 0 10px; /* Espacio entre filas */
+    border-spacing: 0 10px; 
 }
 
 aside td {
@@ -731,15 +704,14 @@ aside td a {
     height: 100%;
 }
 
-/* ========================================================= */
+/* ======================================= */
 /* 5. SECCIÓN DE CONTACTO */
-/* ========================================================= */
+/* ======================================= */
 
 #masInformacionConsulta {
     text-align: center;
     padding: 60px 40px;
     margin-top: 60px;
-    /* Fondo degradado invertido */
     background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
     border-radius: 20px;
     box-shadow: var(--shadow);
@@ -784,16 +756,16 @@ aside td a {
     background: linear-gradient(90deg, #6A5ACD, var(--primary));
 }
 
-/* ========================================================= */
+/* ============================== */
 /* 6. FOOTER */
-/* ========================================================= */
+/* =============================== */
 
 #pieDePagina {
     margin-top: 80px;
     background: var(--primary-dark);
     color: #a0a0a0;
     padding: 60px 20px 20px;
-    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0% 100%); /* Corte angular superior */
+    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0% 100%); 
 }
 
 #cierre {
@@ -858,7 +830,7 @@ aside td a {
     color: var(--primary);
 }
 
-/* Inputs modernos */
+/* Inputs */
 #form input[type="text"],
 #form input[type="email"],
 #form input[type="number"],
@@ -881,7 +853,7 @@ aside td a {
     outline: none;
 }
 
-/* Opciones Radio/Checkbox personalizadas */
+/* Opciones Radio/Checkbox*/
 .opcion-container input {
     display: none;
 }
@@ -915,7 +887,7 @@ aside td a {
     backdrop-filter: blur(10px);
 }
 
-/* --- MEDIA QUERIES (Responsive) --- */
+/*  MEDIA QUERIES */
 @media (max-width: 768px) {
     #presentacionPrincipal {
         grid-template-columns: 1fr;

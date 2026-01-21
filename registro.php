@@ -17,7 +17,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
     <link rel="stylesheet" href="styles.css"> 
     
     <style>
-        /* [Tus estilos CSS están aquí y son correctos] */
+       
         .registro-container {
             max-width: 450px;
             margin: 50px auto;
@@ -46,7 +46,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
             <h2>Crear una Cuenta</h2>
             
             <?php
-            // ✅ BLOQUE PHP PARA MOSTRAR MENSAJES
+            // BLOQUE PHP PARA MOSTRAR MENSAJES
             if (isset($_GET['error'])) {
                 $error_message = '';
                 
